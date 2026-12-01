@@ -1,0 +1,83 @@
+# ==============================================================================
+# Advent of Code Specific
+# ==============================================================================
+# Personal puzzle inputs & session cookies (respect AoC guidelines)
+input.txt
+*input*.txt
+.txt
+session.txt
+.aoc_session
+.aoc/
+
+# ==============================================================================
+# Environment & IDE / OS Files
+# ==============================================================================
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ==============================================================================
+# Language Build Artifacts & Caches (keep/trim what you use)
+# ==============================================================================
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Rust
+target/
+**/*.rs.bk
+
+# Go
+bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Node.js / TypeScript
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+
+# C / C++
+*.o
+*.obj
+*.a
+*.lib
+*.out
+build/
+CMakeCache.txt
+CMakeFiles/
+
+# Java / Kotlin
+*.class
+*.jar
+target/
+.gradle/
+build/
+
+# C# / .NET
+bin/
+obj/
+*.user
+
+# Logs & temporary test outputs
+*.log
+*.tmp
