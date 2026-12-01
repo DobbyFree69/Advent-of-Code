@@ -64,6 +64,7 @@ build/
 *.out
 build/
 CMakeCache.txt
+CMakeLists.txt
 CMakeFiles/
 
 # Java / Kotlin

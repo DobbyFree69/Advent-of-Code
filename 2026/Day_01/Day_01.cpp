@@ -2,8 +2,8 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <set>
 
-#include "Utils/utils_grid.h"
 
 using namespace std;
 
@@ -14,19 +14,25 @@ int main() {
         cout << "Problem med fil " << endl;
         return 1;
     }
+
     vector<string> Lines;
+    set<string> Set;
     string line;
+
+
     // Parse input into redTiles
     while (getline(f, line)) {
-        if (line.empty()) {
+        if (line.empty())
+        {
             continue;
         }
-        
-       Lines.push_back(line);
+        Lines.push_back(line);
+        Set.insert(line);
+
     }
 
     f.close();
 
-    cout << "Result " <<  << " " << endl;
+    cout << "Result " <<  Lines.size() << " " << Set.size() << endl;
     return 0;
 }
