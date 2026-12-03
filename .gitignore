@@ -4,6 +4,8 @@
 # Personal puzzle inputs & session cookies (respect AoC guidelines)
 input.txt
 *input*.txt
+input2.txt
+*input2*.txt
 .txt
 session.txt
 .aoc_session
