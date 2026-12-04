@@ -14,7 +14,7 @@
 using namespace std;
 
 vector<string> lines;
-vector<pos> vecPositions;
+vector<pos> vecPositions;       //store positions of all trees #
 
 vector<vector<int>> yXvalues;
 
@@ -28,9 +28,7 @@ void calculateXpositions(vector<string>& inputLines)
         for (size_t col = 0; col < inputLine.size(); col++)
         {
             if (inputLine[col] == '#')
-            {
                 yVectorXValues.push_back(static_cast<int>(col));
-            }
         }
         yXvalues.push_back(yVectorXValues);
     }
@@ -58,18 +56,53 @@ int countSquaresPartOne()
 
                 if ((lines[secondYvalue][x2] == '#') && (lines[secondYvalue][x1] == '#'))
                     squareCounter++;
-
-     //            //cout << "[dbg] i=" << i << " j=" << j << " k=" << k << " x_j=" << yXvalues[i][j] << " x_k=" << yXvalues[i][k]<< " kantlen=" << kantlen<< " secondY=" << secondYvalue<< " total=" << squareCounter << '\n';
-     //            cout << "[chk] (x1,i)=# (x2,i) (x1,secondY)=# (x2,secondY)  (" << x1 << "," << i << ")=" << lines[i][x1]
-     // << " (" << x2 << "," << i << ")=" << lines[i][x2]
-     // << " (" << x1 << "," << secondYvalue << ")=" << lines[secondYvalue][x1]
-     // << " (" << x2 << "," << secondYvalue << ")=" << lines[secondYvalue][x2]
-     // << " len=" << kantlen << '\n';
             }
         }
     }
 
     return squareCounter;
+}
+
+bool isEarlierPos(const pos& a, const pos& b)
+{
+    if (a.y != b.y)
+        return a.y < b.y;
+    return a.x < b.x;
+}
+
+ int countSquaresPartTwo(vector<pos>& vPos, Grid& gridvar)
+{
+    int counterSquares = 0;
+    auto sizeVpos = vPos.size();
+    for (unsigned int i = 0; i < sizeVpos; i++)                    //check for each position/tree
+    {
+        for (unsigned int j = i+1; j< sizeVpos; j++)              //if there is another tree/position that might be a square
+        {
+            pos t1 = vPos[i];
+            pos t2 = vPos[j];
+
+            pos diff = t2.diffPos(t1);                  //diff: t2-t1
+            pos rotation{diff.y, -diff.x};
+
+            pos t3 = t1.addPos(rotation);
+            pos t4 = t2.addPos(rotation);
+
+            bool in3 = gridvar.isInRange(t3);
+            bool in4 = gridvar.isInRange(t4);
+
+            if (!gridvar.isInRange(t3)  || !gridvar.isInRange(t4) )
+                continue;
+            if (!isEarlierPos(t1, t3) || !isEarlierPos(t1, t4))
+                continue;       //Make sure it is the top-left corner
+
+            char charAtT3 = gridvar.at(t3);
+            char charAtT4 = gridvar.at(t4);
+
+            if (charAtT3 == '#' && charAtT4 == '#')
+                counterSquares++;
+        }
+    }
+    return counterSquares;
 }
 
 int main() {
@@ -81,9 +114,8 @@ int main() {
 
     string line;
     while (getline(f, line)) {
-        if (line.empty()) {
+        if (line.empty())
             continue;
-        }
         // Parse input
         lines.push_back(line);
     }
@@ -91,9 +123,19 @@ int main() {
     f.close();
 
     calculateXpositions(lines);
-    cout << "size of calculatexpositions " << yXvalues.size() << endl;
 
     cout << " Part ONE " << countSquaresPartOne() << endl;
+
+    Grid gridInput(lines);
+    gridInput.printRange();
+    vecPositions = gridInput.findAllChPos('#');         //Populate vecPositions
+
+    sort(vecPositions.begin(), vecPositions.end());
+    //countSquaresPartTwo(vecPositions, gridInput);
+
+    cout << " Part TWO " << countSquaresPartTwo(vecPositions, gridInput) << endl;
+
+
     //7125
     return 0;
 }

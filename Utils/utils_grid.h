@@ -213,6 +213,16 @@ struct pos
         rPos.y += posToAdd.y;
         return rPos;
     }
+
+    pos invertPos()
+    {
+        pos rInvertedPos;
+
+        rInvertedPos.x = y;
+        rInvertedPos.y = x;
+
+        return rInvertedPos;
+    }
 };
 
 inline std::ostream& operator<<(std::ostream& os, const pos& p) //Overloading << operator -> pos
@@ -223,6 +233,7 @@ inline std::ostream& operator<<(std::ostream& os, const pos& p) //Overloading <<
 //POS: Function declarations
 pos movePos(pos startP, int direction, int steps = 1);
 pos diffPos(const pos& a, const pos& b);
+pos invertPos();
 int turnDir(int currentDirection, int steps);
 
 
