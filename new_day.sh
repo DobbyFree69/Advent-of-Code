@@ -22,6 +22,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DAY_DIR="${SCRIPT_DIR}/${YEAR}/Day_${DAY_PADDED}"
 CPP_FILE="${DAY_DIR}/Day_${DAY_PADDED}.cpp"
 INPUT_FILE="${DAY_DIR}/input.txt"
+TEMPLATE_FILE="${SCRIPT_DIR}/Templates/DayTemplate.cpp"
 
 # Load AOC_SESSION from .aoc_session or .env if not already in the environment
 if [ -z "${AOC_SESSION:-}" ] && [ -f "${SCRIPT_DIR}/.aoc_session" ]; then
@@ -43,6 +44,13 @@ mkdir -p "$DAY_DIR"
 
 if [ -e "$CPP_FILE" ]; then
     echo "Skipped $(basename "$CPP_FILE") (already exists)"
+elif [ -f "$TEMPLATE_FILE" ]; then
+    sed \
+        -e "s/{{YEAR}}/${YEAR}/g" \
+        -e "s/{{DAY}}/${DAY_PADDED}/g" \
+        -e "s/{{DAY_UNPADDED}}/${DAY_UNPADDED}/g" \
+        "$TEMPLATE_FILE" > "$CPP_FILE"
+    echo "Created $(basename "$CPP_FILE") from $(basename "$TEMPLATE_FILE")"
 else
     cat <<'EOF' > "$CPP_FILE"
 #include <fstream>
@@ -71,7 +79,7 @@ int main() {
     return 0;
 }
 EOF
-    echo "Created $(basename "$CPP_FILE")"
+    echo "Created $(basename "$CPP_FILE") using built-in default (no $TEMPLATE_FILE found)"
 fi
 
 if [ -s "$INPUT_FILE" ]; then
