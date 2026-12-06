@@ -43,7 +43,7 @@ struct Con {
 set<Con> setConnections;
 vector<Con> vecConnections;
 map<size_t, vector<int>> lightsByConnectedLights;       //Maps how many other lights are connected to those lights -> find corners and edges
-
+vector<vector<int>> vecLayers;
 
 void readInput(string filename)
 {
@@ -89,6 +89,7 @@ void readInput(string filename)
 void getLayersRec(set<int>& currentLayer, set<int>& visitedNodes)
 {
     set<int> nextLayer;
+    vector<int> vNextLayer;
 
     for (auto& currentNode : currentLayer)
     {
@@ -98,6 +99,7 @@ void getLayersRec(set<int>& currentLayer, set<int>& visitedNodes)
             {
                 visitedNodes.insert(candLight);
                 nextLayer.insert(candLight);
+                vNextLayer.push_back(candLight);
             }
         }
     }
@@ -107,6 +109,7 @@ void getLayersRec(set<int>& currentLayer, set<int>& visitedNodes)
 
     visitedNodes.insert(nextLayer.begin(), nextLayer.end());
     layers.push_back(vector<int>(nextLayer.begin(), nextLayer.end()));
+    vecLayers.push_back(vNextLayer);
 
     getLayersRec(nextLayer, visitedNodes);
     return;
@@ -144,17 +147,21 @@ int main()
     visitedNodes.insert(setOuterLayer0.begin(), setOuterLayer0.end());
 
     layers.push_back(vector<int>(setOuterLayer0.begin(), setOuterLayer0.end()));
-
+    vecLayers.push_back(vector<int>(setOuterLayer0.begin(), setOuterLayer0.end()));
     getLayersRec(setOuterLayer0, visitedNodes);
 
     //Print Layers
     for (size_t i = 0; i < layers.size(); ++i)
     {
-        cout << "Layer " << i << " (" << layers[i].size() << "): ";
+        cout << "\nLayer " << i << " (" << layers[i].size() << "): ";
         printVec(layers[i], " ");
         cout << "\n";
+
+        printVec(vecLayers[i], " ");
     }
 
+    cout << "connected to 2026 " << endl;
+    printVec(mapConnections[2026]);
 
     cout << "\n Size sConnections " << setConnections.size() << " vecConnections " << vecConnections.size() << endl;
     return 0;
